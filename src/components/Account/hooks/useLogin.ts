@@ -29,10 +29,11 @@ export const useLogin = (): UseLogin => {
 
   const doLogin = async (options: DoLoginOptions): Promise<void> => {
     setLoading(true);
+    const host = getBaseUrl(options.instance.trim());
 
     // We actually want to check for any nullish values here.
     // eslint-disable-next-line @typescript-eslint/strict-boolean-expressions
-    if (!options.instance || !options.username || !options.password) {
+    if (!host || !options.username || !options.password) {
       setLoading(false);
       setToast({
         text: 'Please fill out all fields.',
@@ -51,7 +52,7 @@ export const useLogin = (): UseLogin => {
     try {
       const res = await instance.initialize({
         type: 'lemmy',
-        host: getBaseUrl(options.instance),
+        host,
         username: options.username,
         password: options.password,
         totpToken: options.totpToken,
@@ -91,9 +92,9 @@ export const useLogin = (): UseLogin => {
       }
 
       const account: IAccount = {
-        instance: options.instance,
+        instance: host,
         username: options.username,
-        fullUsername: `${options.username}@${options.instance}`,
+        fullUsername: `${options.username}@${host}`,
         isCurrentAccount: true,
         notificationsEnabled: false,
       };

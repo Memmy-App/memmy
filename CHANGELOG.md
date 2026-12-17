@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 _
 ## [Unreleased]
 
+### Fixed
+
+- Logging in with a pasted instance URL now saves the hostname without the protocol or trailing slash.
+
 ## [Version 1.1.4 (95)] - 2023-11-10T20:46:29Z
 
 ### Fixed
